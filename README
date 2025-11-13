@@ -1,0 +1,26 @@
+Parcial: Medición y control de temperatura con ESP32
+
+Estructuración del problema (Estrategia de análisis):
+El sistema mide y controla la temperatura mediante un sensor LM35 y dos botones conectados a un ESP32.
+El botón verde permite calcular el promedio de cinco lecturas consecutivas del sensor, mientras que el
+botón rojo finaliza el proceso mostrando el promedio total.
+
+Entradas:
+- Sensor LM35 en el pin 34
+- Botón verde en el pin 35
+- Botón rojo en el pin 32
+
+Salidas:
+- LED verde en el pin 27 para temperatura baja (<=25°C)
+- LED amarillo en el pin 14 para temperatura óptima (26–50°C)
+- LED rojo en el pin 12 para temperatura alta (>50°C)
+- Monitor serial para mostrar lecturas, promedios y estados
+
+El programa realiza lecturas continuas, calcula promedios y controla los LEDs según la temperatura.
+Si se presiona el botón verde, obtiene y promedia cinco lecturas.
+Si se presiona el botón rojo, muestra el promedio total y detiene el sistema.
+
+Además, permite consultar por serial los valores mediante los comandos:
+- T  -> Muestra la temperatura actual
+- B1 -> Muestra el estado del botón verde
+- B2 -> Muestra el estado del botón rojo
